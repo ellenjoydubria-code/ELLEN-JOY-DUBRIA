@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyHub - Online Learning Platform</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5ff;
+    color: #1e293b;
+}
+
+header {
+    background: #1746a2;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #bfdbfe;
+}
+
+button {
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.logout {
+    background: #dc2626;
+}
+
+.container {
+    width: 90%;
+    max-width: 450px;
+    margin: 45px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000015;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+}
+
+.check {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.container button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.link {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.link a {
+    color: #2563eb;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#website {
+    display: none;
+}
+
+section {
+    padding: 55px 7%;
+    scroll-margin-top: 20px;
+}
+
+.hero {
+    background: linear-gradient(120deg,#1746a2,#60a5fa);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.hero button {
+    background: white;
+    color: #1746a2;
+    margin-top: 12px;
+}
+
+.content {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    color: #1746a2;
+    margin-bottom: 10px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.card h3 {
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.card button {
+    margin-top: 10px;
+}
+
+#resources, #about {
+    background: #e8f0ff;
+}
+
+.quiz-box {
+    background: white;
+    padding: 22px;
+    margin: 18px auto;
+    border-radius: 10px;
+    max-width: 750px;
+}
+
+.quiz-box label {
+    display: block;
+    margin: 13px 0;
+    cursor: pointer;
+}
+
+.quiz-box input {
+    margin-right: 8px;
+}
+
+.progress-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.progress-bg {
+    background: #dbeafe;
+    height: 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    background: #2563eb;
+    height: 100%;
+    width: 0%;
+    transition: .4s;
+}
+
+.history {
+    margin-top: 20px;
+    line-height: 2;
+}
+
+.resource-content {
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 10px;
+}
+
+footer {
+    background: #1746a2;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- REGISTER -->
+
+<div class="container" id="registerPage">
+
+    <h2 style="text-align:center">📚 StudyHub</h2>
+    <p style="text-align:center">Create your student account</p>
+
+    <form id="registerForm">
+
+        <input id="firstName" type="text"
+        placeholder="First Name" required>
+
+        <input id="lastName" type="text"
+        placeholder="Last Name" required>
+
+        <input id="regEmail" type="email"
+        placeholder="Email Address" required>
+
+        <input id="regPassword" type="password"
+        placeholder="Password (minimum 6 characters)"
+        minlength="6" required>
+
+        <input id="confirmPassword" type="password"
+        placeholder="Confirm Password" required>
+
+        <label class="check">
+            <input type="checkbox" id="showRegister">
+            Show Password
+        </label>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <div class="link">
+        Already have an account?
+        <a onclick="showLogin()">Login</a>
+    </div>
+
+</div>
+
+<!-- LOGIN -->
+
+<div class="container hidden" id="loginPage">
+
+    <h2 style="text-align:center">Welcome Back!</h2>
+    <p style="text-align:center">Login to StudyHub</p>
+
+    <form id="loginForm">
+
+        <input type="email" id="loginEmail"
+        placeholder="Email Address" required>
+
+        <input type="password" id="loginPassword"
+        placeholder="Password" required>
+
+        <label class="check">
+            <input type="checkbox" id="showLogin">
+            Show Password
+        </label>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <div class="link">
+        Don't have an account?
+        <a onclick="showRegister()">Create Account</a>
+    </div>
+
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div id="website">
+
+<header>
+
+    <div class="logo">📚 StudyHub</div>
+
+    <nav>
+        <a onclick="goTo('home')">Home</a>
+        <a onclick="goTo('quizzes')">Quizzes</a>
+        <a onclick="goTo('resources')">Resources</a>
+        <a onclick="goTo('progress')">Track Progress</a>
+        <a onclick="goTo('about')">About</a>
+        <a onclick="goTo('research')">Research</a>
+    </nav>
+
+    <button class="logout" onclick="logout()">Logout</button>
+
+</header>
+
+<!-- HOME -->
+
+<section id="home">
+
+    <div class="hero">
+
+        <h1>Welcome to Learn Smarter, Achieve More!</h1>
+
+        <p>Your Online Learning Partner</p>
+
+        <p>Welcome, <span id="studentName"></span>!</p>
+
+        <button onclick="goTo('dashboard')">
+            Get Started
+        </button>
+
+    </div>
+
+</section>
+
+<!-- STUDENT DASHBOARD -->
+
+<section id="dashboard">
+
+    <div class="content">
+
+        <div class="section-title">
+            <h2>Student Dashboard</h2>
+            <p>Welcome to your StudyHub learning area!</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>📝 Quizzes</h3>
+                <p>Answer quizzes and test your knowledge.</p>
+                <button onclick="goTo('quizzes')">Start Quiz</button>
+            </div>
+
+            <div class="card">
+                <h3>📚 Resources</h3>
+                <p>Read educational lessons and materials.</p>
+                <button onclick="goTo('resources')">View Resources</button>
+            </div>
+
+            <div class="card">
+                <h3>📊 Track Progress</h3>
+                <p>Check your scores and learning progress.</p>
+                <button onclick="goTo('progress')">View Progress</button>
+            </div>
+
+            <div class="card">
+                <h3>🔍 Research</h3>
+                <p>Explore educational research topics.</p>
+                <button onclick="goTo('research')">Explore</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- QUIZZES -->
+
+<section id="quizzes">
+
+    <div class="content">
+
+        <div class="section-title">
+            <h2>📝 StudyHub Quizzes</h2>
+            <p>Choose the correct answer.</p>
+        </div>
+
+        <form id="quizForm">
+
+            <div class="quiz-box">
+                <h3>1. What does HTML stand for?</h3>
+
+                <label><input type="radio" name="q1" value="a">
+                Hyper Text Markup Language</label>
+
+                <label><input type="radio" name="q1" value="b">
+                High Text Machine Language</label>
+
+                <label><input type="radio" name="q1" value="c">
+                Home Tool Markup Language</label>
+            </div>
+
+            <div class="quiz-box">
+                <h3>2. Which language is used for website styling?</h3>
+
+                <label><input type="radio" name="q2" value="a">
+                Python</label>
+
+                <label><input type="radio" name="q2" value="b">
+                CSS</label>
+
+                <label><input type="radio" name="q2" value="c">
+                Java</label>
+            </div>
+
+            <div class="quiz-box">
+                <h3>3. What does CPU stand for?</h3>
+
+                <label><input type="radio" name="q3" value="a">
+                Central Processing Unit</label>
+
+                <label><input type="radio" name="q3" value="b">
+                Computer Personal Unit</label>
+
+                <label><input type="radio" name="q3" value="c">
+                Central Program Utility</label>
+            </div>
+
+            <div class="quiz-box">
+                <h3>4. Which is an input device?</h3>
+
+                <label><input type="radio" name="q4" value="a">
+                Monitor</label>
+
+                <label><input type="radio" name="q4" value="b">
+                Printer</label>
+
+                <label><input type="radio" name="q4" value="c">
+                Keyboard</label>
+            </div>
+
+            <div class="quiz-box">
+                <h3>5. Which language adds interactivity to websites?</h3>
+
+                <label><input type="radio" name="q5" value="a">
+                JavaScript</label>
+
+                <label><input type="radio" name="q5" value="b">
+                HTML</label>
+
+                <label><input type="radio" name="q5" value="c">
+                SQL</label>
+            </div>
+
+            <center>
+                <button type="submit">Submit Quiz</button>
+                <button type="button" onclick="resetQuiz()">Reset Quiz</button>
+            </center>
+
+        </form>
+
+        <div id="quizResult" class="quiz-box hidden"></div>
+
+    </div>
+
+</section>
+
+<!-- RESOURCES -->
+
+<section id="resources">
+
+    <div class="content">
+
+        <div class="section-title">
+            <h2>📚 Learning Resources</h2>
+            <p>Choose a subject to read and learn.</p>
+        </div>
+
+        <div class="cards" id="resourceCards"></div>
+
+        <div class="resource-content">
+            <h3 id="resourceTitle">Learning Area</h3>
+            <p id="resourceDescription">
+                Select a lesson to start learning.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TRACK PROGRESS -->
+
+<section id="progress">
+
+    <div class="content">
+
+        <div class="section-title">
+            <h2>📊 Track Progress</h2>
+            <p>Monitor your learning achievements.</p>
+        </div>
+
+        <div class="progress-box">
+
+            <h3>My Learning Progress</h3>
+
+            <p>Completed Quizzes:
+                <strong id="completed">0</strong>
+            </p>
+
+            <p>Latest Score:
+                <strong id="latest">0/5</strong>
+            </p>
+
+            <p>Average Score:
+                <strong id="average">0%</strong>
+            </p>
+
+            <p>Progress:</p>
+
+            <div class="progress-bg">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <strong id="percent">0%</strong>
+
+            <div class="history">
+                <h3>Quiz History</h3>
+                <ul id="history"></ul>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="content">
+
+        <div class="section-title">
+            <h2>About StudyHub</h2>
+        </div>
+
+        <div class="card">
+
+            <h3>What is StudyHub?</h3>
+
+            <p>
+                StudyHub is an online learning platform
+                designed to help students learn smarter
+                and achieve more.
+            </p>
+
+            <p>
+                It provides quizzes, educational resources,
+                study materials, research topics and progress
+                tracking.
+            </p>
+
+            <p>
+                Our mission is to make education easier,
+                accessible and enjoyable for every student.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- RESEARCH -->
+
+<section id="research">
+
+    <div class="content">
+
+        <div class="section-title">
+            <h2>🔍 Research and References</h2>
+            <p>Explore educational research topics.</p>
+        </div>
+
+        <div class="cards" id="researchCards"></div>
+
+    </div>
+
+</section>
+
+<footer>
+    <h3>📚 StudyHub</h3>
+    <p>Learn Smarter, Achieve More!</p>
+    <p>© 2026 StudyHub | All Rights Reserved</p>
+</footer>
+
+</div>
+
+<script>
+
+// ACCOUNT SYSTEM
+
+function getUserKey(email) {
+    return "studyhub_user_" + email.toLowerCase();
+}
+
+function showRegister() {
+    document.getElementById("registerPage").classList.remove("hidden");
+    document.getElementById("loginPage").classList.add("hidden");
+}
+
+function showLogin() {
+    document.getElementById("registerPage").classList.add("hidden");
+    document.getElementById("loginPage").classList.remove("hidden");
+}
+
+// SHOW PASSWORD
+
+document.getElementById("showRegister").addEventListener("change", function() {
+    let type = this.checked ? "text" : "password";
+    document.getElementById("regPassword").type = type;
+    document.getElementById("confirmPassword").type = type;
+});
+
+document.getElementById("showLogin").addEventListener("change", function() {
+    document.getElementById("loginPassword").type =
+        this.checked ? "text" : "password";
+});
+
+// REGISTER
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let first = document.getElementById("firstName").value.trim();
+    let last = document.getElementById("lastName").value.trim();
+    let email = document.getElementById("regEmail").value.trim().toLowerCase();
+    let password = document.getElementById("regPassword").value;
+    let confirm = document.getElementById("confirmPassword").value;
+
+    if (password !== confirm) {
+        alert("Password and Confirm Password do not match!");
+        return;
+    }
+
+    if (localStorage.getItem(getUserKey(email))) {
+        alert("This email is already registered!");
+        return;
+    }
+
+    let user = {
+        first: first,
+        last: last,
+        email: email,
+        password: password,
+        scores: []
+    };
+
+    localStorage.setItem(getUserKey(email), JSON.stringify(user));
+
+    alert("Account created successfully!");
+
+    document.getElementById("registerForm").reset();
+    document.getElementById("regPassword").type = "password";
+    document.getElementById("confirmPassword").type = "password";
+
+    showLogin();
+    document.getElementById("loginEmail").value = email;
+});
+
+// LOGIN
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    let password = document.getElementById("loginPassword").value;
+
+    let data = localStorage.getItem(getUserKey(email));
+
+    if (!data) {
+        alert("Account not found. Please register first.");
+        return;
+    }
+
+    let user = JSON.parse(data);
+
+    if (user.password !== password) {
+        alert("Incorrect password!");
+        return;
+    }
+
+    localStorage.setItem("studyhub_current", email);
+
+    document.getElementById("loginForm").reset();
+
+    openWebsite(user);
+});
+
+// OPEN WEBSITE
+
+function openWebsite(user) {
+    document.getElementById("registerPage").classList.add("hidden");
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("website").style.display = "block";
+
+    document.getElementById("studentName").textContent =
+        user.first + " " + user.last;
+
+    updateProgress();
+    window.scrollTo(0, 0);
+}
+
+// LOGOUT
+
+function logout() {
+    localStorage.removeItem("studyhub_current");
+
+    document.getElementById("website").style.display = "none";
+
+    document.getElementById("loginPage").classList.remove("hidden");
+    document.getElementById("registerPage").classList.add("hidden");
+
+    alert("You have logged out successfully!");
+    window.scrollTo(0, 0);
+}
+
+// CURRENT USER
+
+function currentUser() {
+    let email = localStorage.getItem("studyhub_current");
+
+    if (!email) return null;
+
+    let data = localStorage.getItem(getUserKey(email));
+
+    return data ? JSON.parse(data) : null;
+}
+
+// NAVIGATION
+
+function goTo(id) {
+    let section = document.getElementById(id);
+
+    if (section) {
+        section.scrollIntoView({behavior: "smooth"});
+    }
+}
+
+// QUIZ SYSTEM
+
+let answers = {
+    q1: "a",
+    q2: "b",
+    q3: "a",
+    q4: "c",
+    q5: "a"
+};
+
+document.getElementById("quizForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let score = 0;
+    let total = Object.keys(answers).length;
+
+    for (let q in answers) {
+        let selected = document.querySelector(
+            'input[name="' + q + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    let user = currentUser();
+
+    if (!user) return;
+
+    user.scores.push({
+        score: score,
+        total: total,
+        date: new Date().toLocaleString()
+    });
+
+    saveUser(user);
+
+    let result = document.getElementById("quizResult");
+    result.classList.remove("hidden");
+
+    result.innerHTML =
+        "<h2>Quiz Completed!</h2>" +
+        "<p>Your Score: " + score + "/" + total + "</p>" +
+        "<p>Percentage: " + (score / total * 100) + "%</p>" +
+        "<p>" + (score >= 3 ? "Great job! Keep learning!" :
+        "Keep practicing. You can do it!") + "</p>" +
+        "<button onclick=\"goTo('progress')\">View Progress</button>";
+
+    updateProgress();
+});
+
+function resetQuiz() {
+    document.getElementById("quizForm").reset();
+    document.getElementById("quizResult").classList.add("hidden");
+}
+
+// SAVE USER DATA
+
+function saveUser(user) {
+    localStorage.setItem(getUserKey(user.email), JSON.stringify(user));
+}
+
+// PROGRESS TRACKING
+
+function updateProgress() {
+    let user = currentUser();
+    if (!user) return;
+
+    let scores = user.scores || [];
+    let count = scores.length;
+
+    let latest = count ? scores[count - 1].score : 0;
+
+    let average = count
+        ? scores.reduce((sum, item) => sum + item.score, 0) /
+          (count * 5) * 100
+        : 0;
+
+    let percent = Math.round(average);
+
+    document.getElementById("completed").textContent = count;
+    document.getElementById("latest").textContent = latest + "/5";
+    document.getElementById("average").textContent = percent + "%";
+    document.getElementById("percent").textContent = percent + "%";
+
+    document.getElementById("progressFill").style.width =
+        percent + "%";
+
+    let history = document.getElementById("history");
+    history.innerHTML = "";
+
+    scores.forEach((item, index) => {
+        let li = document.createElement("li");
+        li.textContent =
+            "Quiz " + (index + 1) + ": " +
+            item.score + "/" + item.total + " - " + item.date;
+        history.appendChild(li);
+    });
+
+    if (!count) {
+        let li = document.createElement("li");
+        li.textContent = "No quizzes completed yet.";
+        history.appendChild(li);
+    }
+}
+
+// RESOURCES SYSTEM
+
+let resources = [
+    {
+        title: "HTML Tutorial",
+        description: "HTML is used to create the structure of web pages. It uses elements such as headings, paragraphs, images and links."
+    },
+    {
+        title: "CSS Tutorial",
+        description: "CSS is used to style websites. It controls colors, fonts, layouts, spacing and responsive designs."
+    },
+    {
+        title: "JavaScript Tutorial",
+        description: "JavaScript makes websites interactive. It handles clicks, forms, calculations and dynamic content."
+    },
+    {
+        title: "Python Programming",
+        description: "Python is a programming language used in automation, software development, data analysis and AI."
+    },
+    {
+        title: "Database Management",
+        description: "Databases organize and store information. SQL is commonly used to create, read, update and delete records."
+    },
+    {
+        title: "Cybersecurity",
+        description: "Cybersecurity protects computer systems and information. Learn about strong passwords, privacy and safe internet practices."
+    }
+];
+
+function loadResources() {
+    let area = document.getElementById("resourceCards");
+
+    resources.forEach((item, index) => {
+        let card = document.createElement("div");
+        card.className = "card";
+
+        let title = document.createElement("h3");
+        title.textContent = "📘 " + item.title;
+
+        let description = document.createElement("p");
+        description.textContent = item.description;
+
+        let button = document.createElement("button");
+        button.textContent = "Read Lesson";
+        button.addEventListener("click", function() {
+            showResource(index);
+        });
+
+        card.append(title, description, button);
+        area.appendChild(card);
+    });
+}
+
+function showResource(index) {
+    let item = resources[index];
+
+    document.getElementById("resourceTitle").textContent = item.title;
+    document.getElementById("resourceDescription").textContent =
+        item.description;
+}
+
+// RESEARCH SYSTEM
+
+let researchTopics = [
+    {
+        title: "Artificial Intelligence",
+        description: "Study how computers perform tasks that normally require human intelligence.",
+        reference: "Reference: IBM - What is Artificial Intelligence?",
+        url: "https://www.ibm.com/think/topics/artificial-intelligence"
+    },
+    {
+        title: "Educational Technology",
+        description: "Explore how digital tools support teaching and learning.",
+        reference: "Reference: UNESCO - Education and Technology",
+        url: "https://www.unesco.org/en/digital-education"
+    },
+    {
+        title: "Cybersecurity",
+        description: "Research online threats, information security and digital protection.",
+        reference: "Reference: CISA - Cybersecurity",
+        url: "https://www.cisa.gov/"
+    },
+    {
+        title: "Web Development",
+        description: "Explore website creation, programming languages and modern web technologies.",
+        reference: "Reference: MDN Web Docs",
+        url: "https://developer.mozilla.org/"
+    }
+];
+
+function loadResearch() {
+    let area = document.getElementById("researchCards");
+
+    researchTopics.forEach(item => {
+        let card = document.createElement("div");
+        card.className = "card";
+
+        let title = document.createElement("h3");
+        title.textContent = "🔍 " + item.title;
+
+        let description = document.createElement("p");
+        description.textContent = item.description;
+
+        let reference = document.createElement("p");
+        reference.textContent = item.reference;
+
+        let link = document.createElement("a");
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open Research Reference";
+        link.style.color = "#2563eb";
+
+        card.append(title, description, reference, link);
+        area.appendChild(card);
+    });
+}
+
+// INITIALIZE WEBSITE
+
+loadResources();
+loadResearch();
+
+window.addEventListener("load", function() {
+    let user = currentUser();
+
+    if (user) {
+        openWebsite(user);
+    }
+});
+
+</script>
+
+</body>
+</html>
